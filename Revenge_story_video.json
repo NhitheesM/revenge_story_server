@@ -1,0 +1,1730 @@
+{
+  "name": "Revenge_story_video",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -2144,
+        2272
+      ],
+      "id": "1e755ba9-b24c-4d37-9c85-c3ffbd051f0d",
+      "name": "When clicking ‘Test workflow’"
+    },
+    {
+      "parameters": {
+        "fieldToSplitOut": "data.children",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitOut",
+      "typeVersion": 1,
+      "position": [
+        -1568,
+        912
+      ],
+      "id": "05e02b0a-7ffd-42b3-9594-973590d6462d",
+      "name": "Split Out"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [
+        -1008,
+        912
+      ],
+      "id": "afab9632-c19e-4c7b-a37c-3251f65dd1f8",
+      "name": "Loop Over Items"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "9daf2cb4-cbd3-433e-bb54-69036c29ccd8",
+              "leftValue": "={{ $json.data.is_video }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "false",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2.2,
+      "position": [
+        -1296,
+        912
+      ],
+      "id": "7c1c080e-ccf8-40bc-8b77-35e0f7e0889b",
+      "name": "Filter"
+    },
+    {
+      "parameters": {
+        "tableId": "revenge_stories",
+        "fieldsUi": {
+          "fieldValues": [
+            {
+              "fieldId": "reddit_id",
+              "fieldValue": "={{ $('Set fields').item.json.reddit_id }}"
+            },
+            {
+              "fieldId": "title",
+              "fieldValue": "={{ $('Set fields').item.json.title }}"
+            },
+            {
+              "fieldId": "content",
+              "fieldValue": "={{ $('Set fields').item.json.content }}"
+            },
+            {
+              "fieldId": "permalink",
+              "fieldValue": "={{ $('Set fields').item.json.permalink }}"
+            },
+            {
+              "fieldId": "status",
+              "fieldValue": "skipped"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        992,
+        1232
+      ],
+      "id": "4d43aff8-007f-4ab7-9397-103bb4a55fda",
+      "name": "Skip post",
+      "credentials": {
+        "supabaseApi": {
+          "id": "Ci3cxTvRnVWxRFQ3",
+          "name": "Supabase account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "tableId": "revenge_stories",
+        "fieldsUi": {
+          "fieldValues": [
+            {
+              "fieldId": "reddit_id",
+              "fieldValue": "={{ $('Set fields').item.json.reddit_id }}"
+            },
+            {
+              "fieldId": "title",
+              "fieldValue": "={{ $('Set fields').item.json.title }}"
+            },
+            {
+              "fieldId": "content",
+              "fieldValue": "={{ $('Set fields').item.json.content }}"
+            },
+            {
+              "fieldId": "permalink",
+              "fieldValue": "={{ $('Set fields').item.json.permalink }}"
+            },
+            {
+              "fieldId": "status",
+              "fieldValue": "queued"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        672,
+        1232
+      ],
+      "id": "6a960121-9786-4222-86b7-625cd5a76ad3",
+      "name": "Save post",
+      "credentials": {
+        "supabaseApi": {
+          "id": "Ci3cxTvRnVWxRFQ3",
+          "name": "Supabase account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "inputText": "={{ $('Set fields').item.json.title }}\n\n{{ $('Set fields').item.json.content }}",
+        "categories": {
+          "categories": [
+            {
+              "category": "story"
+            },
+            {
+              "category": "ask_for_advice"
+            },
+            {
+              "category": "ranting"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.textClassifier",
+      "typeVersion": 1,
+      "position": [
+        192,
+        928
+      ],
+      "id": "9b00283a-dab5-4554-8ac9-ba1cfeccf5fa",
+      "name": "Is it a story?"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "2c779eb8-420e-431f-9d77-fea1ecd728c4",
+              "name": "content",
+              "value": "={{ $json.data.selftext }}",
+              "type": "string"
+            },
+            {
+              "id": "103089b2-22c8-4d90-8aba-2e9bb8989b8f",
+              "name": "title",
+              "value": "={{ $json.data.title }}",
+              "type": "string"
+            },
+            {
+              "id": "4d57755f-aa41-49fe-8d12-f309cdacdab8",
+              "name": "permalink",
+              "value": "={{ $json.data.permalink }}",
+              "type": "string"
+            },
+            {
+              "id": "9f2b8c7f-aa30-455f-a6d6-df7937213603",
+              "name": "reddit_id",
+              "value": "={{ $json.data.id }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -544,
+        912
+      ],
+      "id": "df32334f-5260-4362-bf01-290f88aea0c0",
+      "name": "Set fields"
+    },
+    {
+      "parameters": {
+        "operation": "get",
+        "tableId": "revenge_stories",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "reddit_id",
+              "keyValue": "={{ $json.reddit_id }}"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        -288,
+        912
+      ],
+      "id": "d482b43a-5c17-41f7-be92-769f88537055",
+      "name": "Look up the id of the post",
+      "alwaysOutputData": true,
+      "credentials": {
+        "supabaseApi": {
+          "id": "Ci3cxTvRnVWxRFQ3",
+          "name": "Supabase account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "6d9626e6-2605-4b45-8550-cf1c972e681f",
+              "leftValue": "={{ $json.keys().length }}",
+              "rightValue": 0,
+              "operator": {
+                "type": "number",
+                "operation": "gt"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        -64,
+        912
+      ],
+      "id": "8931677c-b96a-4471-8b8e-485fd2a3cfc6",
+      "name": "Already exists?"
+    },
+    {
+      "parameters": {
+        "operation": "getAll",
+        "tableId": "revenge_stories",
+        "limit": 1,
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "status",
+              "condition": "eq",
+              "keyValue": "queued"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        -976,
+        2272
+      ],
+      "id": "f6704d8b-8b75-46ad-821d-22396e94ff8f",
+      "name": "Get the next story to process",
+      "alwaysOutputData": true,
+      "credentials": {
+        "supabaseApi": {
+          "id": "Ci3cxTvRnVWxRFQ3",
+          "name": "Supabase account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "amount": 1,
+        "unit": "minutes"
+      },
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        -1440,
+        3248
+      ],
+      "id": "f424cbde-1366-46f6-a58f-1ff9d1d734c7",
+      "name": "Wait",
+      "webhookId": "f7cb7ba8-fae0-41f1-8ee6-6313c48d04c4"
+    },
+    {
+      "parameters": {
+        "url": "={{ $('Setup the download url').item.json.download_url }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        368,
+        2928
+      ],
+      "id": "15d9d7b5-a1cc-4ea0-97fe-d5eae63f5b6b",
+      "name": "Download the video",
+      "alwaysOutputData": false,
+      "retryOnFail": false,
+      "disabled": true
+    },
+    {
+      "parameters": {
+        "resource": "video",
+        "operation": "upload",
+        "title": "={{ $('Cleanup title').item.json.title }}",
+        "regionCode": "HU",
+        "categoryId": "24",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.youTube",
+      "typeVersion": 1,
+      "position": [
+        832,
+        2928
+      ],
+      "id": "388fc20c-5b0c-4a68-92c2-05d0eb1cdb1b",
+      "name": "Share on YouTube",
+      "disabled": true
+    },
+    {
+      "parameters": {
+        "url": "={{ $('Configuration for story writing').item.json.server_url }}/api/videos/{{ $('Start creating the video').item.json.video_id }}/status",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        -1216,
+        3248
+      ],
+      "id": "fb80c6df-8934-4f96-bfae-0de854b47014",
+      "name": "Check video status",
+      "alwaysOutputData": false,
+      "retryOnFail": false
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $('Configuration for story writing').item.json.server_url }}/api/videos",
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "text",
+              "value": "={{ $('Cleanup text').item.json.text }}"
+            },
+            {
+              "name": "person_image_url",
+              "value": "={{ $('Create character').item.json.output.sex === \"male\" ? $('Configuration for story writing').item.json.person_male_image_url : $('Configuration for story writing').item.json.person_female_image_url }}"
+            },
+            {
+              "name": "person_name",
+              "value": "={{ $('Create character').item.json.output.name }}"
+            },
+            {
+              "name": "bg_video_url",
+              "value": "={{ $('Configuration for story writing').item.json.bg_video_url }}"
+            },
+            {
+              "name": "voice",
+              "value": "={{ $('Set the final voice').item.json.voice }}"
+            }
+          ]
+        },
+        "options": {
+          "redirect": {
+            "redirect": {}
+          },
+          "timeout": 5000
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        -1888,
+        3248
+      ],
+      "id": "6476afe3-08e6-42d7-bb72-8aaed1ff110b",
+      "name": "Start creating the video"
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.status }}",
+                    "rightValue": "failed",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "id": "6ff9c638-d9b5-41d1-977e-0b1521476d1a"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "failed"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "a656c56d-40e2-4a42-ac1b-5bd09654f9af",
+                    "leftValue": "={{ $json.status }}",
+                    "rightValue": "processing",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "processing"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "45b9a8da-0a03-4ae0-86f2-a631264e1d55",
+                    "leftValue": "={{ $json.status }}",
+                    "rightValue": "completed",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "completed"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        -960,
+        3248
+      ],
+      "id": "740382b2-d09d-4cfc-8b2a-e09d9bbc2a8f",
+      "name": "Switch"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        -336,
+        2944
+      ],
+      "id": "dead07a7-b747-447a-85b5-8dae4abef3ce",
+      "name": "No Operation, do nothing"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "761be6c7-4a57-4c29-b24b-0e7769515baf",
+              "name": "text",
+              "value": "={{ $json.text.replace(/\\n/g, '').replace(/ {2,}/g, ' ').replace(/\\*/g, '').trim() }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        240,
+        2272
+      ],
+      "id": "a1b4aa95-1e49-483e-ba97-072448a2d293",
+      "name": "Cleanup text"
+    },
+    {
+      "parameters": {
+        "text": "=<sex>{{ $('Setup sex of the main character').item.json.sex }}</sex>\n<reddit_revenge_story>\n<title>{{ $('Get the next story to process').item.json.title }}</title>\n<content>\n{{ $('Get the next story to process').item.json.content }}\n</content>\n</reddit_revenge_story>",
+        "attributes": {
+          "attributes": [
+            {
+              "name": "name",
+              "description": "the name of the main character",
+              "required": true
+            },
+            {
+              "name": "age",
+              "type": "number",
+              "description": "the age of the main character",
+              "required": true
+            },
+            {
+              "name": "location",
+              "description": "the location of the main character",
+              "required": true
+            },
+            {
+              "name": "sex",
+              "description": "the sex of the main character",
+              "required": true
+            }
+          ]
+        },
+        "options": {
+          "systemPromptTemplate": "=You are an expert writer.\nCreate a new, fictionalized character and the back story based on the reddit story.\nDon't use any name or location from the story, create a new ones.\nUse the provided sex for the character.\n\nThe final story wil be written in {{ $('Setup language').item.json.language }} ({{ $('Configuration for story writing').item.json.lang_code }}) language, so make sure the location and the name are authentic for the language."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.informationExtractor",
+      "typeVersion": 1,
+      "position": [
+        -464,
+        2272
+      ],
+      "id": "ff6030a4-d6e5-4931-b8dc-3ca6583849a4",
+      "name": "Create character"
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "tableId": "revenge_stories",
+        "matchType": "allFilters",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "reddit_id",
+              "condition": "eq",
+              "keyValue": "={{ $('Get the next story to process').item.json.reddit_id }}"
+            }
+          ]
+        },
+        "fieldsUi": {
+          "fieldValues": [
+            {
+              "fieldId": "status",
+              "fieldValue": "created"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        -160,
+        3264
+      ],
+      "id": "122cf65b-23b7-412f-ba64-b4cc66ad99f0",
+      "name": "Set status to created",
+      "credentials": {
+        "supabaseApi": {
+          "id": "Ci3cxTvRnVWxRFQ3",
+          "name": "Supabase account"
+        }
+      },
+      "disabled": true
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "tableId": "revenge_stories",
+        "matchType": "allFilters",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "reddit_id",
+              "condition": "eq",
+              "keyValue": "={{ $('Get the next story to process').item.json.reddit_id }}"
+            }
+          ]
+        },
+        "fieldsUi": {
+          "fieldValues": [
+            {
+              "fieldId": "status",
+              "fieldValue": "uploaded"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        1120,
+        3264
+      ],
+      "id": "c9ea8221-0bf3-42ce-87f8-4715ead640a7",
+      "name": "Set status to uploaded",
+      "credentials": {
+        "supabaseApi": {
+          "id": "Ci3cxTvRnVWxRFQ3",
+          "name": "Supabase account"
+        }
+      },
+      "disabled": true
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "tableId": "revenge_stories",
+        "matchType": "allFilters",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "reddit_id",
+              "condition": "eq",
+              "keyValue": "={{ $('Get the next story to process').item.json.reddit_id }}"
+            }
+          ]
+        },
+        "fieldsUi": {
+          "fieldValues": [
+            {
+              "fieldId": "status",
+              "fieldValue": "failed"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        -624,
+        2944
+      ],
+      "id": "c01e40f1-e2ee-4d50-8a9f-edf4ee1617b2",
+      "name": "Set status to failed",
+      "credentials": {
+        "supabaseApi": {
+          "id": "Ci3cxTvRnVWxRFQ3",
+          "name": "Supabase account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "content": "# Add more stories to the database",
+        "height": 940,
+        "width": 3640
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -1968,
+        656
+      ],
+      "id": "c1484a70-9b4c-41b8-a78a-01d774c75222",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        -416,
+        1952
+      ],
+      "id": "85265e83-755b-4914-a660-3d6b8e193646",
+      "name": "No unprocessed stories in the database"
+    },
+    {
+      "parameters": {
+        "url": "={{ $('Configuration for story writing').item.json.server_url }}/api/languages",
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "content",
+              "value": "hello world"
+            }
+          ]
+        },
+        "options": {
+          "redirect": {
+            "redirect": {}
+          }
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1360,
+        2432
+      ],
+      "id": "a64cd313-3e9d-4f0d-9525-42dfb51b85f4",
+      "name": "HTTP Request"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "64863f3c-916c-4799-a01a-f057ea9bd619",
+              "name": "sex",
+              "value": "={{ $('Configuration for story writing').item.json.sex || $('Configuration for story writing').item.json.lang_code === 'fr' ? 'female' : ['male', 'female'].randomItem() }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -1264,
+        2272
+      ],
+      "id": "19775196-40b1-4820-92fa-5237e33755ec",
+      "name": "Setup sex of the main character"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "48869e0b-b79b-4ff9-8777-ca0b66a4199b",
+              "name": "bg_video_url",
+              "value": "=https://nnxwthpvoeerpehkgaxi.supabase.co/storage/v1/object/public/revenge-stories-assets/example_bgvideo.mp4",
+              "type": "string"
+            },
+            {
+              "id": "f50ea6b3-78cc-448a-8bc2-551c3d9fc10c",
+              "name": "person_female_image_url",
+              "value": "=https://nnxwthpvoeerpehkgaxi.supabase.co/storage/v1/object/public/revenge-stories-assets/example_person_female.png",
+              "type": "string"
+            },
+            {
+              "id": "424ad55a-479a-4e96-bd79-20b88e5e44ab",
+              "name": "person_male_image_url",
+              "value": "=https://nnxwthpvoeerpehkgaxi.supabase.co/storage/v1/object/public/revenge-stories-assets/example_person_male.png",
+              "type": "string"
+            },
+            {
+              "id": "efa00bce-d84c-450a-ae7e-41cbf4ffdda8",
+              "name": "server_url",
+              "value": "http://host.docker.internal:3000",
+              "type": "string"
+            },
+            {
+              "id": "5b5a9281-1de3-429e-aaf3-8da03a38b979",
+              "name": "lang_code",
+              "value": "en-us",
+              "type": "string"
+            },
+            {
+              "id": "e37a6d43-b329-488b-ac91-98a4bba0b1cb",
+              "name": "voice",
+              "value": "af-bella",
+              "type": "string"
+            },
+            {
+              "id": "63752d0d-90a8-400a-9162-07dff0f3490d",
+              "name": "sex",
+              "value": "female",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -1888,
+        2272
+      ],
+      "id": "fc1c569c-c87f-4a73-a3b0-9513594fd9b4",
+      "name": "Configuration for story writing"
+    },
+    {
+      "parameters": {
+        "jsCode": "const languages = {\n  \"en-us\": \"english\",\n  \"en-gb\": \"english\",\n  \"zh\": \"simplified chinese\",\n  \"es\": \"spanish\",\n  \"fr\": \"french\",\n  \"it\": \"italian\",\n  \"pt\": \"brazilian portugese\",\n  \"hi\": \"hindi\"\n}\n\nconst language = languages[$('Configuration for story writing').item.json.lang_code];\n\nreturn {\n  language\n}"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -1536,
+        2272
+      ],
+      "id": "6d77b222-8e1d-424c-9a45-a20c57a703f2",
+      "name": "Setup language"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "d156f819-15ca-4510-bfa9-8ebb0b8db611",
+              "name": "voice",
+              "value": "={{ $json.voice }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1872,
+        2432
+      ],
+      "id": "ccaafb3d-27cf-4b17-b35d-632fef7a6b25",
+      "name": "Set the final voice"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "ec9bcc50-398a-48b3-a32b-bf847868b9b3",
+              "leftValue": "={{ $('Configuration for story writing').item.json.voice }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        992,
+        2272
+      ],
+      "id": "01847743-3324-4ff9-a030-4f990877bba5",
+      "name": "Is there a pre-selected voice to use?"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "4160cb90-6045-4ebd-ac07-24c6240d87d9",
+              "name": "voice",
+              "value": "={{ $('Configuration for story writing').item.json.voice }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1440,
+        2144
+      ],
+      "id": "947d445a-200a-4017-bece-9d5833336b8e",
+      "name": "Keep the original voice value"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "ae921e13-ea42-4f6c-b997-f9e502f190fb",
+              "name": "voice",
+              "value": "={{ \n\n$json[$('Configuration for story writing').item.json.lang_code].map(item => ({ voice: item, sex: item.split('_')[0][1]})).filter(item => item.sex === ($('Create character').item.json.output.sex === 'female' ? 'f' : 'm')).randomItem().voice\n\n}}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1552,
+        2432
+      ],
+      "id": "ee44c93b-ea2f-40e0-84d7-3a7d9f3b7555",
+      "name": "Set a random voice"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "29f1f743-befd-4901-b645-da092ae64021",
+              "leftValue": "={{ $json.keys().length }}",
+              "rightValue": 0,
+              "operator": {
+                "type": "number",
+                "operation": "gt"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        -720,
+        2272
+      ],
+      "id": "b1c942c8-1c29-48d9-817d-693411b39716",
+      "name": "Is there a story to process?"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=I'm creating a revenge story video from revenge stories shared on Reddit. Your task is take the input, enhance it and create an engaging, fictionalized revenge story from it.\n\n<instructions>\n1. Use the plot structure below to create the story\n2. Use the provided character name, age, sex and location. Make sure to customize the story so it fits the sex of the character.\n3. The story should be told in first person\n4. Make the reading level 8th grade\n5. Don't use acronyms, use the long version of every turn. The text will be used turned into speech with TTS.\n6. Don't create paragraphs, don't format the text, use clear and continous text\n7. The story should be of 400 to 600 words.\n8. Write the story in {{ $('Setup language').item.json.language }} ({{ $('Configuration for story writing').item.json.lang_code }}) language. Make sure it sounds authentic.\n\nPlot structure\n\n- **Act 1: The character is in a situation with a problem.**\n    - Introduce the character, their world, and their place in it. What is interesting or intriguing about this character and their life? Describe any distinctive qualities, and create empathy with them.\n    - Something happens to shake the character’s world, or they find themselves in a new situation, creating a threat or opportunity. What problem does the character have to solve? How is the character unsatisfied with how things currently are? Who has appeared as their nemesis?\n- **Act 2: They try to solve the problem, but fail, making it worse.**\n    - Character begins to make efforts to solve their problem. They face a series of hurdles or conflicts, each of increasing difficulty and stakes. Some they win, some they lose. The original problem begins to grow bigger and more serious.\n    - In order for the high of the climax to have the greatest effect, take the character as low as they can go. Despite all the progress they’ve made against external and internal obstacles, something should happen which makes them certain that all may be lost.\n- **Act 3: They make a final attempt to solve the problem, which may succeed or fail. The consequence is not always as expected.**\n    - Bring to a climax. The character makes a final, last ditch effort to solve their problem. They must dig deep to find that last bit of strength and courage, and risk everything they have to make one final attempt. May involve a confrontation between the character and their nemesis.\n    - Depending on the type of story being written, this effort can solve the problem or destroy everything. The consequences of their choice must be poetic. In vast majority of cases, the character is rewarded for their action or decision and be fulfilled.\n    - Bring to a resolution. Show the character’s new normal, how they may have changed, and tie up any loose ends. As close to the end as possible, there could be an unexpected twist to leave a parting thrill.\n</instructions>\n\n<character>\n<name>{{ $json.output.name }}</name>\n<age>{{ $json.output.age }}</age>\n<location>{{ $json.output.location }}</location>\n<sex>{{ $json.output.sex }}</sex>\n</character>\n\n<reddit_revenge_story>\n<title>{{ $('Get the next story to process').item.json.title }}</title>\n<content>\n{{ $('Get the next story to process').item.json.content }}\n</content>\n</reddit_revenge_story>",
+        "messages": {
+          "messageValues": [
+            {
+              "message": "=You are an expert creative writer. You write revenge stories for a living."
+            }
+          ]
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.6,
+      "position": [
+        -128,
+        2272
+      ],
+      "id": "c52e69a3-562e-4665-b933-ba8946abb35c",
+      "name": "Write the story"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "00a93563-0016-45c5-a651-22b3e529c51c",
+              "name": "download_url",
+              "value": "={{ $('Configuration for story writing').item.json.server_url }}/api/videos/{{ $('Start creating the video').item.json.video_id }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -416,
+        3264
+      ],
+      "id": "01f457e1-66c7-4336-9d2b-831fa9cc4876",
+      "name": "Setup the download url"
+    },
+    {
+      "parameters": {
+        "content": "# Select an LLM model",
+        "height": 560,
+        "width": 1320,
+        "color": 6
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "615d5cf5-18fd-445b-ab53-1110806e0eac",
+      "name": "Sticky Note1"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenRouter",
+      "typeVersion": 1,
+      "position": [
+        608,
+        144
+      ],
+      "id": "9c850bf4-1cfe-46fb-a25e-2250c8178116",
+      "name": "OpenRouter Chat Model"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        768,
+        320
+      ],
+      "id": "2e0e865c-1051-4df7-bc34-643273702f7f",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "hgyve3PjlN6qRdcZ",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "list",
+          "value": "gpt-4o-mini"
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.2,
+      "position": [
+        432,
+        144
+      ],
+      "id": "35420c95-e6f1-40b4-a56a-a288434b59ce",
+      "name": "OpenAI Chat Model"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatAzureOpenAi",
+      "typeVersion": 1,
+      "position": [
+        432,
+        320
+      ],
+      "id": "ab8971b8-183e-4253-9515-e27671cb5e53",
+      "name": "Azure OpenAI Chat Model"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatXAiGrok",
+      "typeVersion": 1,
+      "position": [
+        608,
+        320
+      ],
+      "id": "97879c7e-89be-44e0-8a5a-14aa4d0e5e95",
+      "name": "xAI Grok Chat Model"
+    },
+    {
+      "parameters": {
+        "content": "# Create a story, generate a video and upload to YouTube",
+        "height": 2312,
+        "width": 4440,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -2096,
+        1648
+      ],
+      "id": "a5e606e4-b7c9-4153-98f5-68ff2cee4ce3",
+      "name": "Sticky Note2"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=<Instructions>\nCreate an attention-grabbing title, that is consise and descriptive for the following story in {{ $('Setup language').item.json.language }} ({{ $('Configuration for story writing').item.json.lang_code }}) language. The title should be maximum 100 characters.\n</Instructions>\n\n<Story>\n{{ $json.text }}\n</Story>"
+      },
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.6,
+      "position": [
+        432,
+        2272
+      ],
+      "id": "9bdb1665-7ce3-48b6-a17d-2a609cb4e17c",
+      "name": "Create title"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "5528f120-1fb8-4ef0-9357-f206ee8c4afe",
+              "name": "title",
+              "value": "={{ $json.text.replace(/\\n/g, '').replace(/ {2,}/g, ' ').replace(/\\*/g, '').trim() }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        784,
+        2272
+      ],
+      "id": "0042b34e-ba77-4a54-b5f5-4cca17e36d69",
+      "name": "Cleanup title"
+    },
+    {
+      "parameters": {
+        "model": "qwen3:32b",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmOllama",
+      "typeVersion": 1,
+      "position": [
+        896,
+        160
+      ],
+      "id": "3440bb3f-c78a-44ef-918b-d9a89bcf8ef6",
+      "name": "Ollama Model1"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        1056,
+        320
+      ],
+      "id": "6861e035-0e69-4ce4-9133-f168358ffd5a",
+      "name": "Google Gemini Chat Model1",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "hgyve3PjlN6qRdcZ",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "url": "https://www.reddit.com/r/revengestories/top.json?t=month&limit=100",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        -1856,
+        912
+      ],
+      "id": "cb11911c-1513-44e5-8242-44d773854d75",
+      "name": "Get stories from Reddit"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking ‘Test workflow’": {
+      "main": [
+        [
+          {
+            "node": "Configuration for story writing",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Split Out": {
+      "main": [
+        [
+          {
+            "node": "Filter",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Loop Over Items": {
+      "main": [
+        [
+          {
+            "node": "Get the next story to process",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Set fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Filter": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Skip post": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Save post": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Is it a story?": {
+      "main": [
+        [
+          {
+            "node": "Save post",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Skip post",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Skip post",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set fields": {
+      "main": [
+        [
+          {
+            "node": "Look up the id of the post",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Look up the id of the post": {
+      "main": [
+        [
+          {
+            "node": "Already exists?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Already exists?": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Is it a story?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get the next story to process": {
+      "main": [
+        [
+          {
+            "node": "Is there a story to process?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait": {
+      "main": [
+        [
+          {
+            "node": "Check video status",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Download the video": {
+      "main": [
+        [
+          {
+            "node": "Share on YouTube",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check video status": {
+      "main": [
+        [
+          {
+            "node": "Switch",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Start creating the video": {
+      "main": [
+        [
+          {
+            "node": "Wait",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch": {
+      "main": [
+        [
+          {
+            "node": "Set status to failed",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Wait",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Setup the download url",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Cleanup text": {
+      "main": [
+        [
+          {
+            "node": "Create title",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create character": {
+      "main": [
+        [
+          {
+            "node": "Write the story",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Share on YouTube": {
+      "main": [
+        [
+          {
+            "node": "Set status to uploaded",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set status to created": {
+      "main": [
+        [
+          {
+            "node": "Download the video",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set status to failed": {
+      "main": [
+        [
+          {
+            "node": "No Operation, do nothing",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request": {
+      "main": [
+        [
+          {
+            "node": "Set a random voice",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Setup sex of the main character": {
+      "main": [
+        [
+          {
+            "node": "Get the next story to process",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Configuration for story writing": {
+      "main": [
+        [
+          {
+            "node": "Setup language",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Setup language": {
+      "main": [
+        [
+          {
+            "node": "Setup sex of the main character",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set the final voice": {
+      "main": [
+        [
+          {
+            "node": "Start creating the video",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Is there a pre-selected voice to use?": {
+      "main": [
+        [
+          {
+            "node": "Keep the original voice value",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Keep the original voice value": {
+      "main": [
+        [
+          {
+            "node": "Set the final voice",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set a random voice": {
+      "main": [
+        [
+          {
+            "node": "Set the final voice",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Is there a story to process?": {
+      "main": [
+        [
+          {
+            "node": "Create character",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "No unprocessed stories in the database",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Write the story": {
+      "main": [
+        [
+          {
+            "node": "Cleanup text",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Setup the download url": {
+      "main": [
+        [
+          {
+            "node": "Set status to created",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create title": {
+      "main": [
+        [
+          {
+            "node": "Cleanup title",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Cleanup title": {
+      "main": [
+        [
+          {
+            "node": "Is there a pre-selected voice to use?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model1": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Create title",
+            "type": "ai_languageModel",
+            "index": 0
+          },
+          {
+            "node": "Create character",
+            "type": "ai_languageModel",
+            "index": 0
+          },
+          {
+            "node": "Write the story",
+            "type": "ai_languageModel",
+            "index": 0
+          },
+          {
+            "node": "Is it a story?",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "No unprocessed stories in the database": {
+      "main": [
+        [
+          {
+            "node": "Get stories from Reddit",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get stories from Reddit": {
+      "main": [
+        [
+          {
+            "node": "Split Out",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "6f513016-0f05-4e57-b32b-05a4214350cd",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "f24af60ea3b9a248e89a99ed1484cb1f57388f4f0ece9be9ad2b8ee94bfe89b7"
+  },
+  "id": "qXRJEyHW5NoeYfwm",
+  "tags": []
+}
